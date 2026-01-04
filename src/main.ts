@@ -38,7 +38,7 @@ const logController = new LogController(saveLogUseCase);
 app.post('/log', (c) => logController.handle(c));
 
 // Server Start
-console.log(`Server is running on http://localhost:${config.port}`);
+console.log(`Server is running on http://${config.host}:${config.port}`);
 
 serve({
     fetch: app.fetch,
