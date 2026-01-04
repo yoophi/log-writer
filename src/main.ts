@@ -42,5 +42,6 @@ console.log(`Server is running on http://localhost:${config.port}`);
 
 serve({
     fetch: app.fetch,
-    port: config.port
+    port: config.port,
+    hostname: config.host
 });

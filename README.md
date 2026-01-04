@@ -34,10 +34,12 @@ Edit `.env` to customize the settings:
 
 ```env
 PORT=3000
+HOST=localhost
 DATA_DIR=data
 ```
 
 - `PORT`: Server port (default: 3000)
+- `HOST`: Server host (default: localhost). Set to `0.0.0.0` to expose to external networks.
 - `DATA_DIR`: Directory to save log files (default: `./data`)
 
 ## Usage
