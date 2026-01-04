@@ -1,7 +1,6 @@
 import { serve } from '@hono/node-server';
 import { Hono } from 'hono';
 import { pino } from 'pino';
-import { pinoHttp } from 'pino-http';
 import { config } from './infrastructure/config/Config';
 import { FileLogRepository } from './infrastructure/repositories/FileLogRepository';
 import { SaveLogUseCase } from './usecase/SaveLogUseCase';
@@ -10,7 +9,6 @@ import { LogController } from './interface/controllers/LogController';
 // Infrastructure Setup
 const app = new Hono();
 const logger = pino();
-const httpLogger = pinoHttp({ logger });
 
 // Middleware for Logging
 app.use('*', async (c, next) => {
