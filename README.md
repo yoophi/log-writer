@@ -24,7 +24,13 @@ A simple REST API developed with Node.js, Hono, and TypeScript responsible for s
 
 ## Configuration
 
-Create a `.env` file in the root directory (optional):
+Copy the default configuration file to `.env`:
+
+```bash
+cp .env.default .env
+```
+
+Edit `.env` to customize the settings:
 
 ```env
 PORT=3000
