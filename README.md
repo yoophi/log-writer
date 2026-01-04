@@ -81,6 +81,11 @@ Saves a JSON log entry.
 }
 ```
 
+## API Documentation
+
+Interactive Swagger UI is available at `/ui` (e.g., `http://localhost:3000/ui`).
+OpenAPI JSON is available at `/doc`.
+
 **Saved File Format:**
 
 ```json

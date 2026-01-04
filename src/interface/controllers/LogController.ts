@@ -1,5 +1,48 @@
 import { Context } from 'hono';
+import { createRoute } from '@hono/zod-openapi';
 import { SaveLogUseCase } from '../../usecase/SaveLogUseCase';
+import { LogRequestSchema, LogResponseSchema, ErrorResponseSchema } from '../schemas/LogSchema';
+
+export const postLogRoute = createRoute({
+    method: 'post',
+    path: '/log',
+    request: {
+        body: {
+            content: {
+                'application/json': {
+                    schema: LogRequestSchema,
+                },
+            },
+            required: true,
+        },
+    },
+    responses: {
+        200: {
+            content: {
+                'application/json': {
+                    schema: LogResponseSchema,
+                },
+            },
+            description: 'Log saved successfully',
+        },
+        400: {
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+            description: 'Invalid input',
+        },
+        500: {
+            content: {
+                'application/json': {
+                    schema: ErrorResponseSchema,
+                },
+            },
+            description: 'Internal Server Error',
+        },
+    },
+});
 
 export class LogController {
     constructor(private saveLogUseCase: SaveLogUseCase) { }
@@ -9,18 +52,11 @@ export class LogController {
             const body = await c.req.json();
             const { title, data } = body;
 
-            if (!title || !data) {
-                return c.json({ error: 'Missing title or data' }, 400);
-            }
-
             const fileName = await this.saveLogUseCase.execute(title, data);
 
-            // We can access logger from Context if we attached it, or just return generic success.
-            // Infrastructure concern (logging) can be handled by middleware or injected logger.
-
-            return c.json({ success: true, fileName });
+            return c.json({ success: true, fileName }, 200);
         } catch (error) {
-            console.error(error); // Basic logging fallback
+            console.error(error);
             return c.json({ error: 'Internal Server Error' }, 500);
         }
     }

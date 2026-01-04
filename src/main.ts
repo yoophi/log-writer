@@ -1,13 +1,14 @@
 import { serve } from '@hono/node-server';
-import { Hono } from 'hono';
+import { OpenAPIHono } from '@hono/zod-openapi';
+import { swaggerUI } from '@hono/swagger-ui';
 import { pino } from 'pino';
 import { config } from './infrastructure/config/Config';
 import { FileLogRepository } from './infrastructure/repositories/FileLogRepository';
 import { SaveLogUseCase } from './usecase/SaveLogUseCase';
-import { LogController } from './interface/controllers/LogController';
+import { LogController, postLogRoute } from './interface/controllers/LogController';
 
 // Infrastructure Setup
-const app = new Hono();
+const app = new OpenAPIHono();
 const logger = pino();
 
 // Middleware for Logging
@@ -35,10 +36,22 @@ const saveLogUseCase = new SaveLogUseCase(logRepository);
 const logController = new LogController(saveLogUseCase);
 
 // Routes
-app.post('/log', (c) => logController.handle(c));
+app.openapi(postLogRoute, (c) => logController.handle(c));
+
+// Swagger UI
+app.doc('/doc', {
+    openapi: '3.0.0',
+    info: {
+        version: '1.0.0',
+        title: 'Log Writer API',
+    },
+});
+
+app.get('/ui', swaggerUI({ url: '/doc' }));
 
 // Server Start
 console.log(`Server is running on http://${config.host}:${config.port}`);
+console.log(`Swagger UI is available at http://${config.host}:${config.port}/ui`);
 
 serve({
     fetch: app.fetch,
